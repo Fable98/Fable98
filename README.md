@@ -56,28 +56,8 @@
 ---
 
 <div align="center">
-
-<table>
-  <tr>
-    <td align="center">
-      <img src="https://github-readme-stats-fast.vercel.app/api?username=Fable98&show_icons=true&theme=tokyonight&hide_border=true&title_color=00D4FF&icon_color=00D4FF&bg_color=0d1117" height="170" alt="GitHub Stats"/>
-    </td>
-    <td align="center">
-  <img
-    src="https://github-readme-stats-fast.vercel.app/api/streak?username=Fable98&theme=tokyonight"
-    height="170"
-    alt="GitHub Streak"
-  />
-</td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="https://github-readme-stats-fast.vercel.app/api/top-langs?username=Fable98&layout=compact&theme=tokyonight&hide_border=true&title_color=00D4FF&bg_color=0d1117" height="170" alt="Top Languages"/>
-    </td>
-    <td align="center">
-      <img src="https://leetcard.jacoblin.cool/shresthkumar29?theme=light&font=Roboto" height="170" alt="LeetCode Stats"/>
-    </td>
-  </tr>
-</table>
-
+  <h3>Contribution Graph</h3>
+  <a href="https://github.com/Fable98">
+    <img src="https://ghchart.rshah.org/39d353/Fable98" width="100%" alt="Fable98's GitHub contribution graph" />
+  </a>
 </div>

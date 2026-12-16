@@ -52,12 +52,3 @@
 ![Blender](https://img.shields.io/badge/blender-%23F5792A.svg?style=for-the-badge&logo=blender&logoColor=white)
 
 </div>
-
----
-
-<div align="center">
-  <h3>Contribution Graph</h3>
-  <a href="https://github.com/Fable98">
-    <img src="./assets/contributions.svg" width="100%" alt="Fable98's GitHub contribution graph" />
-  </a>
-</div>

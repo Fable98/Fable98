@@ -58,6 +58,6 @@
 <div align="center">
   <h3>Contribution Graph</h3>
   <a href="https://github.com/Fable98">
-    <img src="https://github-readme-activity-graph.vercel.app/graph?username=Fable98&theme=github-compact&hide_border=true" width="100%"     alt="Fable98's GitHub contribution graph" />
+    <img src="./assets/contributions.svg" width="100%" alt="Fable98's GitHub contribution graph" />
   </a>
 </div>

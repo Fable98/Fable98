@@ -1,0 +1,61 @@
+name: Update contribution graph
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 0 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw graph
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LOGIN: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          q = "query($l:String!){user(login:$l){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{weekday date contributionLevel}}}}}}"
+          req = urllib.request.Request(
+              "https://api.github.com/graphql",
+              json.dumps({"query": q, "variables": {"l": os.environ["LOGIN"]}}).encode(),
+              {"Authorization": "bearer " + os.environ["TOKEN"]})
+          res = json.load(urllib.request.urlopen(req, timeout=30))
+          if res.get("errors"):
+              raise SystemExit(res["errors"])
+          cal = res["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+          colors = {"NONE": "#161b22", "FIRST_QUARTILE": "#0e4429", "SECOND_QUARTILE": "#006d32",
+                    "THIRD_QUARTILE": "#26a641", "FOURTH_QUARTILE": "#39d353"}
+          weeks = cal["weeks"]
+          w = 55 + len(weeks) * 15
+          out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 175" font-family="sans-serif" font-size="11" fill="#c9d1d9">',
+                 f'<rect width="{w}" height="175" rx="8" fill="#0d1117"/>',
+                 f'<text x="15" y="24" font-size="14">{cal["totalContributions"]:,} contributions in the last year</text>']
+          for y, t in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
+              out.append(f'<text x="12" y="{72 + y * 15}">{t}</text>')
+          months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+          prev, last_x = None, -99
+          for i, wk in enumerate(weeks):
+              x = 42 + i * 15
+              m = wk["contributionDays"][0]["date"][5:7]
+              if m != prev and x - last_x >= 30 and i < len(weeks) - 1:
+                  out.append(f'<text x="{x}" y="51">{months[int(m) - 1]}</text>')
+                  last_x = x
+              prev = m
+              for day in wk["contributionDays"]:
+                  out.append(f'<rect x="{x}" y="{62 + day["weekday"] * 15}" width="11" height="11" rx="2" fill="{colors[day["contributionLevel"]]}"/>')
+          out.append("</svg>")
+          os.makedirs("assets", exist_ok=True)
+          open("assets/contributions.svg", "w").write("\n".join(out))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/contributions.svg
+          git diff --cached --quiet || (git commit -m "chore: update contribution graph" && git push)
